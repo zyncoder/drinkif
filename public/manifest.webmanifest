@@ -1,0 +1,12 @@
+{
+  "name": "Drink If",
+  "short_name": "Drink If",
+  "description": "A pass-the-phone party card game. Draw a card, drink if it's true.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#21173f",
+  "theme_color": "#21173f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

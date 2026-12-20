@@ -1,9 +1,9 @@
-// Offline support: cache the app shell, serve it cache-first, refresh in the background.
-const CACHE = "drinkif-v1";
-const ASSETS = ["./", "index.html", "styles.css", "app.js", "prompts.js", "manifest.webmanifest", "icon.svg"];
+// Offline support. Pages and build assets are cached as they load (stale-while-revalidate),
+// so after one full visit the game plays without a connection.
+const CACHE = "drinkif-v2";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#21173f"/>
+  <rect x="150" y="96" width="232" height="320" rx="26" fill="#f2a93b" transform="rotate(10 266 256)"/>
+  <rect x="130" y="96" width="232" height="320" rx="26" fill="#fff8ec" transform="rotate(-6 246 256)"/>
+  <text x="246" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="150" font-weight="700" font-style="italic" fill="#21173f" transform="rotate(-6 246 256)">if</text>
+</svg>
