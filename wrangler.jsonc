@@ -1,0 +1,11 @@
+// Cloudflare Workers config. The app is a static export (next.config.ts sets output: "export"),
+// so Cloudflare only serves the files in ./out; no server code and no OpenNext adapter.
+{
+  "name": "drinkif",
+  "compatibility_date": "2026-12-16",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

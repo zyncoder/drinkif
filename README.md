@@ -14,7 +14,9 @@ npm start        # serve ./out locally
 npm run count    # count cards per pack, flag duplicates
 ```
 
-**Deploying:** upload `out/` to any static host, such as Vercel, Netlify, Cloudflare Pages or GitHub Pages. If the site lives under a sub-path, build with that path set first:
+**Cloudflare Workers:** `wrangler.jsonc` is set up, so `npx wrangler deploy` runs the build and uploads `out/` as static assets.
+
+**Deploying elsewhere:** upload `out/` to any static host, such as Vercel, Netlify, Cloudflare Pages or GitHub Pages. If the site lives under a sub-path, build with that path set first:
 
 ```sh
 NEXT_PUBLIC_BASE_PATH=/drinkif npm run build
