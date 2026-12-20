@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Drink If</title>
+  <meta name="description" content="A pass-the-phone party game. Read the card, drink if it's true.">
+  <meta name="theme-color" content="#17140f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Age check -->
+    <section id="gate" class="screen" hidden>
+      <div class="mat mat--static">
+        <div class="mat__ring">
+          <p class="mat__kicker">Before we start</p>
+          <h1 class="mat__text">Are you of legal drinking age where you are?</h1>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" data-gate="yes">Yes</button>
+        <button class="btn" data-gate="no">No</button>
+      </div>
+      <p class="fine">Under age? You can still play: we'll switch to points instead of drinks.</p>
+    </section>
+
+    <!-- Setup -->
+    <section id="setup" class="screen" hidden>
+      <header class="brand">
+        <h1 class="brand__name">Drink<span>if</span></h1>
+        <p class="brand__tag">Read the card. If it's true, <span data-term="verb-lc">drink</span>.</p>
+      </header>
+
+      <div class="panel">
+        <h2 class="panel__title">Players <small>optional</small></h2>
+        <form id="playerForm" class="row" autocomplete="off">
+          <input id="playerInput" type="text" maxlength="16" placeholder="Add a name" aria-label="Player name">
+          <button class="btn btn--small" type="submit">Add</button>
+        </form>
+        <ul id="playerList" class="chips" aria-live="polite"></ul>
+        <p class="hint">Names unlock personal cards, votes and showdowns, and keep a <span data-term="noun">sip</span> tally.</p>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel__title">Packs</h2>
+        <div id="packList" class="packs"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel__title">Settings</h2>
+        <label class="toggle"><input type="checkbox" id="optPoints"><span>Points mode <small>no alcohol, score points instead</small></span></label>
+        <label class="toggle"><input type="checkbox" id="optWater" checked><span>Water breaks <small>every 12 cards</small></span></label>
+      </div>
+
+      <div class="actions actions--stack">
+        <button id="startBtn" class="btn btn--primary btn--big">Start</button>
+        <p id="startNote" class="fine" aria-live="polite"></p>
+      </div>
+      <p class="fine">Know your limits. Every card can be skipped, no questions asked.</p>
+    </section>
+
+    <!-- Play -->
+    <section id="play" class="screen" hidden>
+      <header class="topbar">
+        <button id="exitBtn" class="btn btn--ghost btn--small" aria-label="End game">End</button>
+        <span id="counter" class="topbar__count"></span>
+        <button id="tallyBtn" class="btn btn--ghost btn--small" hidden>Tally</button>
+      </header>
+
+      <div id="ruleBanner" class="rule" hidden></div>
+
+      <div id="card" class="mat" aria-live="polite">
+        <div class="mat__ring">
+          <p id="cardKicker" class="mat__kicker"></p>
+          <p id="cardText" class="mat__text"></p>
+          <p id="cardBadge" class="mat__badge" hidden></p>
+        </div>
+      </div>
+
+      <div id="who" class="who" hidden>
+        <p id="whoLabel" class="who__label"></p>
+        <ul id="whoList" class="chips chips--pick"></ul>
+      </div>
+
+      <div class="actions">
+        <button id="skipBtn" class="btn">Skip</button>
+        <button id="nextBtn" class="btn btn--primary">Next</button>
+      </div>
+    </section>
+
+    <!-- Tally / end -->
+    <section id="summary" class="screen" hidden>
+      <header class="brand">
+        <h1 class="brand__name brand__name--sm">Tally</h1>
+        <p id="summaryNote" class="brand__tag"></p>
+      </header>
+      <ol id="tallyList" class="tally"></ol>
+      <div class="actions actions--stack">
+        <button id="resumeBtn" class="btn btn--primary">Keep playing</button>
+        <button id="newGameBtn" class="btn">New game</button>
+      </div>
+    </section>
+
+    <!-- Custom deck editor -->
+    <dialog id="deckDialog" class="dialog">
+      <form method="dialog" class="dialog__body" id="deckForm">
+        <h2 class="panel__title">Your deck</h2>
+        <label class="field">Deck name
+          <input id="deckName" type="text" maxlength="30" placeholder="Our deck">
+        </label>
+        <label class="field">One card per line
+          <textarea id="deckCards" rows="10" spellcheck="true" placeholder="you've ever missed a flight&#10;V:steal the last slice&#10;T:{p}, what's your worst habit?"></textarea>
+        </label>
+        <details class="hint">
+          <summary>Card codes</summary>
+          <p>Plain line: “Drink if …” card. Start with <code>V:</code> for Most likely to, <code>T:</code> for Truth or drink,
+          <code>D:</code> for a showdown, <code>R:</code> for a new rule. <code>{p}</code> and <code>{p2}</code> become player names.</p>
+        </details>
+        <p id="shareNote" class="fine" aria-live="polite"></p>
+        <div class="actions actions--wrap">
+          <button class="btn btn--small" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn btn--small" type="button" id="shareDeckBtn">Copy share link</button>
+          <button class="btn btn--small" type="button" id="deleteDeckBtn">Delete</button>
+          <button class="btn btn--small btn--primary" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Imported deck prompt -->
+    <dialog id="importDialog" class="dialog">
+      <form method="dialog" class="dialog__body">
+        <h2 class="panel__title">Add shared deck?</h2>
+        <p id="importText" class="hint"></p>
+        <div class="actions">
+          <button class="btn btn--small" value="cancel">No thanks</button>
+          <button class="btn btn--small btn--primary" value="add">Add deck</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="prompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
